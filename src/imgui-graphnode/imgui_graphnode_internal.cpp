@@ -301,7 +301,7 @@ namespace internal
     void ImGuiGraphNodeRenderGraphLayout(ImGuiGraphNodeContextCache& cache)
     {
         char* data = nullptr;
-        unsigned int size = 0;
+        size_t size = 0;
         const auto engine = ImGuiGraphNode::ImGuiGraphNode_GetEngineNameFromLayoutEnum(cache.layout);
         int ok = 0;
 
