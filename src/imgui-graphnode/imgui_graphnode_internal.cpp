@@ -285,21 +285,21 @@ namespace internal
             }
             return ImGuiGraphNode_BinomialCoefficient(n, k);
         }
+    }
 
-        ImVec2 ImGuiGraphNode_BezierVec2(std::vector<ImVec2> const& points, float x)
+    ImVec2 ImGuiGraphNode_BezierVec2(std::vector<ImVec2> const& points, float x)
+    {
+        ImVec2 result(0.f, 0.f);
+
+        size_t size = points.size();
+        for (size_t i = 0; i < size; ++i)
         {
-            ImVec2 result(0.f, 0.f);
+            float const k = ImGuiGraphNode_BinomialCoefficientTable(size - 1, i) * ImPow(1 - x, size - i - 1) * ImPow(x, i);
 
-            size_t size = points.size();
-            for (size_t i = 0; i < size; ++i)
-            {
-                float const k = ImGuiGraphNode_BinomialCoefficientTable(size - 1, i) * ImPow(1 - x, size - i - 1) * ImPow(x, i);
-
-                result.x += points[i].x * k;
-                result.y += points[i].y * k;
-            }
-            return result;
+            result.x += points[i].x * k;
+            result.y += points[i].y * k;
         }
+        return result;
     }
 
     void ImGuiGraphNodeRenderGraphLayout(ImGuiGraphNodeContextCache& cache)
